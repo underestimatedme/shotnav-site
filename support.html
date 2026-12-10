@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF4EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0A09" media="(prefers-color-scheme: dark)">
+<title>出片导航 帮助与支持 · ShotNav Support</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #FAF4EC;
+  --glow-a: rgba(234, 152, 164, .24);
+  --glow-b: rgba(242, 188, 146, .30);
+  --text: #2A1C16;
+  --body: #46352C;
+  --muted: #6F5A4E;
+  --accent: #8A5216;
+  --link: #A3324F;
+  --link-line: rgba(163, 50, 79, .35);
+  --card: rgba(255, 253, 250, .74);
+  --card-solid: #FFFCF8;
+  --edge: rgba(130, 84, 52, .14);
+  --shadow: 0 1px 2px rgba(90, 50, 25, .05), 0 16px 36px -22px rgba(120, 64, 34, .30);
+  --ring: linear-gradient(135deg, #E9BE80, #EBA184 50%, #E0879B);
+  --ring-glow: 0 24px 50px -28px rgba(214, 120, 110, .60);
+  --title: linear-gradient(115deg, #A6601F 0%, #B9573E 52%, #9E3A5A 100%);
+  --sun: linear-gradient(135deg, #F9E3BC, #F2BC92 52%, #EA98A4);
+  --on-sun: #2B1A10;
+  --chip: rgba(255, 255, 255, .66);
+  --corner: rgba(150, 96, 52, .50);
+  --sun-glow: rgba(242, 188, 146, .42);
+  --icon-bg: linear-gradient(140deg, rgba(242, 204, 143, .42), rgba(234, 152, 164, .28));
+  --rule: linear-gradient(90deg, transparent, rgba(150, 96, 52, .40), transparent);
+  --grain: .05;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Helvetica, "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif;
+  --serif: ui-serif, "New York", Georgia, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", STSong, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D0A09;
+    --glow-a: rgba(244, 166, 180, .17);
+    --glow-b: rgba(239, 176, 140, .12);
+    --text: #F5ECE4;
+    --body: #E3D8CF;
+    --muted: #B3A69C;
+    --accent: #F2CC8F;
+    --link: #F4A6B4;
+    --link-line: rgba(244, 166, 180, .45);
+    --card: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .035));
+    --card-solid: #1A1513;
+    --edge: rgba(255, 255, 255, .10);
+    --shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+    --ring: linear-gradient(135deg, #F9E3BC, #F2BC92 50%, #EA98A4);
+    --ring-glow: 0 26px 60px -32px rgba(239, 176, 140, .60);
+    --title: linear-gradient(115deg, #F9E3BC 0%, #F2BC92 50%, #EA98A4 100%);
+    --chip: rgba(255, 255, 255, .06);
+    --corner: rgba(242, 204, 143, .55);
+    --sun-glow: rgba(242, 188, 146, .15);
+    --icon-bg: linear-gradient(140deg, rgba(242, 204, 143, .17), rgba(234, 152, 164, .12));
+    --rule: linear-gradient(90deg, transparent, rgba(242, 204, 143, .35), transparent);
+    --grain: .07;
+  }
+}
+
+* { box-sizing: border-box; }
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font: 17px/1.8 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+/* Evening light: a rose glow top right, a peach glow bottom left, like the app's backdrop. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(70vmax 55vmax at 100% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(70vmax 60vmax at 0% 100%, var(--glow-b), transparent 70%);
+}
+.grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain);
+}
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+::selection { background: rgba(234, 152, 164, .35); }
+
+a { color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.page { max-width: 720px; margin: 0 auto; padding: 0 16px 36px; }
+
+/* Brand bar + language switch */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 2px 6px; }
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; line-height: 1.25; }
+.mark { display: block; flex: none; width: 36px; height: 36px; filter: drop-shadow(0 6px 10px rgba(80, 36, 18, .28)); }
+.brand b { display: block; font-size: 15px; font-weight: 600; letter-spacing: .06em; color: var(--text); }
+.brand span { display: block; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.switch {
+  display: inline-flex; flex: none; padding: 3px; border-radius: 999px;
+  background: var(--chip); border: 1px solid var(--edge);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.switch a {
+  display: flex; align-items: center; min-height: 36px; padding: 0 15px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .02em;
+  color: var(--muted); text-decoration: none;
+}
+.switch a:hover { color: var(--text); }
+.switch a[aria-current] { background: var(--sun); color: var(--on-sun); box-shadow: 0 6px 16px -8px rgba(226, 132, 120, .9); }
+
+/* Hero: the title inside viewfinder corners, lit by a low sun */
+.hero { position: relative; isolation: isolate; margin: 22px 0 26px; padding: 50px 22px 42px; text-align: center; }
+.hero::after {
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 50%;
+  width: min(360px, 96%); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, var(--sun-glow), transparent);
+}
+.vf i { position: absolute; width: 24px; height: 24px; border: 0 solid var(--corner); }
+.vf i:nth-child(1) { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 8px; }
+.vf i:nth-child(2) { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 8px; }
+.vf i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 8px; }
+.vf i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 8px; }
+h1 {
+  margin: 0; padding: .04em 0;
+  font-family: var(--serif); font-weight: 700; font-size: clamp(38px, 10.5vw, 58px); line-height: 1.15; letter-spacing: .06em; text-wrap: balance;
+  color: var(--accent);
+  background: var(--title); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.meta { max-width: 30em; margin: 14px auto 0; font-size: 14px; line-height: 1.65; letter-spacing: .05em; color: var(--muted); text-wrap: balance; }
+
+/* Cards */
+.cards { display: grid; gap: 12px; }
+.card {
+  position: relative; padding: 20px 20px 19px; border-radius: 22px;
+  background: var(--card); border: 1px solid var(--edge); box-shadow: var(--shadow);
+}
+.card h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 19px; line-height: 1.4; font-weight: 700; letter-spacing: .02em; color: var(--accent); }
+.card p { margin: 0; color: var(--body); text-wrap: pretty; }
+.feature {
+  border-color: transparent;
+  background: linear-gradient(var(--card-solid), var(--card-solid)) padding-box, var(--ring) border-box;
+  box-shadow: var(--ring-glow);
+}
+.ih { display: flex; align-items: center; gap: 12px; }
+.card h2.ih { margin-bottom: 12px; }
+.ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--icon-bg); color: var(--accent); }
+.ico svg { width: 20px; height: 20px; }
+
+/* FAQ */
+.qa h2, .qa p { padding-left: 18px; }
+.qa h2 { position: relative; }
+.qa h2::before {
+  content: ""; position: absolute; left: 0; top: calc(.7em - 4px); width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ring); box-shadow: 0 0 0 3px rgba(242, 188, 146, .22);
+}
+.contact { display: flex; gap: 14px; align-items: flex-start; }
+.contact .ico { margin-top: 2px; }
+.contact strong { display: block; margin: 0 0 4px; font-family: var(--serif); font-size: 19px; line-height: 1.4; letter-spacing: .02em; color: var(--accent); }
+.contact p { margin: 0; color: var(--body); }
+.contact > div { min-width: 0; }
+
+/* English part */
+.part-en { position: relative; margin-top: 64px; padding-top: 10px; }
+.part-en::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--rule); }
+.part-en::after { content: ""; position: absolute; top: -4px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--ring); box-shadow: 0 0 14px rgba(242, 188, 146, .7); }
+[lang="en"] p { line-height: 1.65; }
+[lang="en"] h1 { letter-spacing: .01em; }
+[lang="en"] .meta { letter-spacing: .02em; }
+[lang="en"] .card h2, [lang="en"] .contact strong { letter-spacing: 0; }
+
+.foot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 56px; font-size: 13px; letter-spacing: .1em; color: var(--muted); }
+.foot .mark { width: 28px; height: 28px; }
+
+@media (min-width: 640px) {
+  .page { padding: 0 32px 56px; }
+  .bar { padding-top: 26px; }
+  .hero { margin: 34px 0 34px; padding: 70px 40px 58px; }
+  .vf i { width: 30px; height: 30px; }
+  .card { padding: 24px 28px 23px; }
+  .card h2 { font-size: 20px; }
+  .part-en { margin-top: 88px; }
+}
+@media (forced-colors: active) {
+  h1 { -webkit-text-fill-color: currentColor; background: none; }
+}
+@media print {
+  body::before, .grain, .switch { display: none; }
+  .card, .feature { background: none; box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  h1 { -webkit-text-fill-color: currentColor; background: none; }
+}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+<defs>
+<radialGradient id="mk-a" cx="1" cy="0" r="1"><stop offset="0" stop-color="#6B4A3B"/><stop offset="1" stop-color="#6B4A3B" stop-opacity="0"/></radialGradient>
+<radialGradient id="mk-b" cx="0" cy="1" r=".85"><stop offset="0" stop-color="#714B55"/><stop offset="1" stop-color="#714B55" stop-opacity="0"/></radialGradient>
+<radialGradient id="mk-halo"><stop offset=".62" stop-color="#F2BC92" stop-opacity=".5"/><stop offset="1" stop-color="#F2BC92" stop-opacity="0"/></radialGradient>
+<linearGradient id="mk-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE6C6"/><stop offset=".5" stop-color="#F2BC92"/><stop offset="1" stop-color="#E8909F"/></linearGradient>
+<linearGradient id="mk-vf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFDAB9"/><stop offset="1" stop-color="#E5BE85"/></linearGradient>
+</defs>
+<symbol id="mark" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="14.5" fill="#1C1411"/>
+<rect width="64" height="64" rx="14.5" fill="url(#mk-a)"/>
+<rect width="64" height="64" rx="14.5" fill="url(#mk-b)"/>
+<path d="M9.5 17.5v-8h8M46.5 9.5h8v8M9.5 46.5v8h8M54.5 46.5v8h-8" fill="none" stroke="url(#mk-vf)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="19.5" fill="url(#mk-halo)"/>
+<circle cx="32" cy="32" r="14.3" fill="url(#mk-sun)"/>
+<path d="M32 24.5 38.1 38.8 32 35.1 25.9 38.8z" fill="#281812"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14" fill="none" stroke="#FFF3E6" stroke-opacity=".16"/>
+</symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></symbol>
+</svg>
+<svg class="grain" aria-hidden="true" focusable="false"><filter id="grain-f"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain-f)"/></svg>
+<div class="page">
+<main>
+<section id="zh" class="part" lang="zh-Hans">
+
+<div class="bar" data-ui id="top">
+<div class="brand"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><div><b>出片导航</b><span lang="en">ShotNav</span></div></div>
+<nav class="switch" aria-label="语言"><a href="#top" lang="zh-Hans" aria-current="true">中文</a><a href="#en" lang="en">English</a></nav>
+</div>
+
+<header class="hero">
+<span class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<h1>帮助与支持</h1>
+<p class="meta lead">出片导航 · 拍人、自拍、拍风景，跟着提示就出片</p>
+</header>
+
+<div class="cards">
+
+<section class="card qa">
+<h2>怎么开始？</h2>
+<p>打开就是相机，停在「人像」。上面选「女生」或「男生」，取景画面下面选一个动作：画面里会写着怎么摆、手机举多高，打开语音还会念给对方听。点一下动作，它会放大到整个屏幕，转过去给对方看，也可以发给对方。不想摆动作就选「随意」。App 会看着画面提示你：退后几步、蹲低、把手机转正、点一下脸提亮。提示变成「很好，就是现在」就按快门，会连拍 12 张。拍完在「选片」里挑出最好的几张，再一键后期、发给对方。</p>
+</section>
+
+<section class="card qa">
+<h2>「照着拍」怎么用？</h2>
+<p>看到喜欢的照片，先截图或存到相册。在相机底部切到「照着拍」，从相册选它，拖动或双指缩放框住要拍的画面，再点「就照这张拍」。App 会描出照片里的人，让取景画面里的人对上这条线：该退后、该转镜头、手脚和图里不一样，都会提示并念出来。对上以后自动连拍 12 张；不想自动拍，就关掉快门旁边的「自动拍」，自己按。一个人的话选「我一个人」，把手机立稳，用前置镜头拍。后期里的「同款」会把光线和色调调得接近那张照片；场景差很多时，只会接近，不会一样。</p>
+</section>
+
+<section class="card qa">
+<h2>「双机取景」怎么用？</h2>
+<p>两台 iPhone 都装出片导航，都打开 Wi-Fi，不用连网。点相机左上角的菜单，选「双机取景」，拍照的选「这台手机拍」，被拍的选「这台手机看」，再点和拍照手机上一样的图案。两边会出现同一个 4 位数字，拍照的人核对后点「一样，连上」。被拍的人就能看到实时画面，自己按快门，倒数 3 秒后连拍。用「人像」时，点一下画面里想站的位置，拍照的手机上会出现标记，提示也会跟着它走。拍完能看到最好的几张，点「存原图到这台手机」就进自己的相册。断开了会自动重连。每天免费 10 分钟，任意一台开通 Pro，两台都不限时。</p>
+</section>
+
+<section class="card qa">
+<h2>双机取景找不到对方？</h2>
+<p>先确认两台都打开了 Wi-Fi，离得近一点，再看 iPhone 的「设置 › 出片导航 › 本地网络」有没有打开。</p>
+</section>
+
+<section class="card qa">
+<h2>双机取景时，被拍的人能做什么？</h2>
+<p>看实时画面、自己按快门、点一下画面标出想站的位置。还可以点画面下面的 .5、1、2 换对方的镜头倍数，或者点「蹲低一点」「走近一点」这些按钮：拍照的手机上会显示「她说：蹲低一点」，开着语音时还会念出来。两台手机都要更新到最新版。</p>
+</section>
+
+<section class="card qa">
+<h2>音量键、遥控器和自拍杆能拍照吗？</h2>
+<p>能。在拍照画面按音量键就是按快门，iPhone 的相机控制键也行。蓝牙遥控器和自拍杆，只要在 iPhone 自带的相机里能按快门，这里一般也能用。「自拍」按你选的倒数来；「照着拍」的「我一个人」会倒数 3 秒。需要 iOS 17.2 或更新的系统。</p>
+</section>
+
+<section class="card qa">
+<h2>怎么把别的 App 里的图拿来照着拍？</h2>
+<p>在相册里打开这张图点「分享」；网页或别的 App 里的图，长按图片选「分享」（没有「分享」的，先存到相册或截个图）。选「出片导航」（第一次可能要在「更多」里找），再点「打开出片导航」，这张图就会在「照着拍」里打开。图片只存在你的手机上。如果出片导航没有自己打开，一天之内手动打开它，图就在那里等着。</p>
+</section>
+
+<section class="card qa">
+<h2>背景虚化怎么用？</h2>
+<p>后期里「背景虚化」选弱、中或强。出片导航先找出照片里的人（要一两秒），人保持清楚，背景变柔；她脚下的地面虚得少一些，和真的大光圈镜头一样。没认出人的照片不能虚化。</p>
+</section>
+
+<section class="card qa">
+<h2>晚上或光线暗的时候怎么拍人？</h2>
+<p>光线暗时会自动换成「夜拍」：拍得少一点、慢一点，画质更好，所以按快门后先别动，等几秒。脸太黑就点提示下面的闪电按钮：点一次是「补光」，灯一直亮着，适合一两米内；再点一次是「闪光」，照得更远。手持自拍点灯泡按钮，屏幕四周会变白，给脸补光。</p>
+</section>
+
+<section class="card qa">
+<h2>自拍怎么用？</h2>
+<p>在相机底部切到「自拍」。「手持」用前置镜头，提示你手伸多直、手机举多高、光从哪来；「对镜」用后置镜头拍镜子里的自己；「立着拍」把手机靠稳，退后几步，全身进画面后会自动倒数连拍，还有语音提示。「自动拍」「倒数」「前后镜头」「存镜像」都在快门旁边。</p>
+</section>
+
+<section class="card qa">
+<h2>证件照怎么拍？</h2>
+<p>在相机底部切到「证件照」。自己拍选「自拍」，举起手机，脸对准线框，摆正后自动倒数，连拍 5 张，挑睁着眼的一张；有人帮忙选「别人帮拍」，用后置镜头。也可以从相册选一张正面照。拍完选背景（白、蓝、红、灰或原背景）、美化程度、尺寸（一寸、小一寸、二寸、小二寸）和相纸，一版 8 张；二寸和小二寸要用 6 寸相纸或 A4 才排得下 8 张。可以直接用隔空打印的打印机打，也可以存到相册或分享，拿去照相馆冲印。自己冲印时选「原尺寸」，不要选「适合页面」。</p>
+</section>
+
+<section class="card qa">
+<h2>证件照能用来办护照、身份证吗？</h2>
+<p>护照、签证、身份证一般不收修过的照片，也各有自己的尺寸和要求。要用在这些地方，请对着白墙拍，背景选「原背景」，美化选「关」，并先看办理机构的要求。</p>
+</section>
+
+<section class="card qa">
+<h2>风景怎么拍？</h2>
+<p>在相机底部切到「风景」，上面选山水、建筑、日落或夜景。下面一排是构图，选一个，照着虚线放画面。白线是水平线，变黄就是拿正了；横着拍也可以。按快门后别动，会连拍亮、中、暗 6 张，选片时推荐曝光最好的。后期可以摆正、把往后倒的楼拉直。</p>
+</section>
+
+<section class="card qa">
+<h2>一个人出门，想和风景合影？</h2>
+<p>切到「自拍」，上面选「立着拍」，把手机靠稳，退后几步，全身进画面后会自动倒数连拍。</p>
+</section>
+
+<section class="card qa">
+<h2>免费版和 Pro 有什么区别？</h2>
+<p>免费可以用人像、自拍、风景、AI 选片和每类前 4 个动作。「照着拍」可以免费拍成 3 组，存下或发出去才算一组；其他照片修好后可以免费保存 3 张。「双机取景」每天免费 10 分钟。证件照免费 1 张，存下、分享或打印才算。Pro：照着拍不限次、双机取景不限时、证件照和成片不限张，以及全部 120 个动作（女生、男生两套示范）。</p>
+</section>
+
+<section class="card qa">
+<h2>免费试用怎么算？</h2>
+<p>连续包年含 1 周免费试用，每个 Apple ID 只能用一次。试用结束前至少 24 小时取消，就不会扣费；不取消会自动转为年度订阅。</p>
+</section>
+
+<section class="card qa">
+<h2>怎么取消订阅？</h2>
+<p>在 App 的「设置 › 管理订阅」，或 iPhone 的「设置 › Apple ID › 订阅 › 出片导航」里关闭自动续订。取消后，已付费的这一期仍然可以用到期末。</p>
+</section>
+
+<section class="card qa">
+<h2>已经订阅了，想换成永久版？</h2>
+<p>在「设置」的 Pro 卡片上点「换成永久版，不用再续订」。买好后，原来的订阅不会自动停，请在「设置 › 管理订阅」里取消，免得重复扣费。</p>
+</section>
+
+<section class="card qa">
+<h2>提示「App Store 没能扣款」？</h2>
+<p>续订时 App Store 没能从你的付款方式扣款。在提示的日期前，Pro 会照常能用；点「更新付款方式」换一张卡或充值，App Store 会自动再扣一次。过了这个日期还没扣成，会回到免费版，扣款成功后自动恢复。</p>
+</section>
+
+<section class="card qa">
+<h2>有优惠码怎么用？</h2>
+<p>在「设置 › 兑换优惠码」里输入就行。</p>
+</section>
+
+<section class="card qa">
+<h2>怎么让一趟拍的照片都是同一种色调？</h2>
+<p>在人像、自拍或风景里，点提示卡下面的风格按钮，选胶片、清透或日落。取景画面马上就是这个色调，之后拍的每一组修图时都从这个风格开始。在后期里换了风格，之后的照片也跟着换。</p>
+</section>
+
+<section class="card qa">
+<h2>「对准圆点拍」怎么用？</h2>
+<p>在人像里点右下角的参考线按钮，点到它变成准星图标，画面上就会出现圆点。移动手机，让画面里的脸落到圆点上，对上了会自动连拍。不想自动拍，就再点一次关掉。</p>
+</section>
+
+<section class="card qa">
+<h2>怎么拍实况照片？</h2>
+<p>在人像或自拍里打开提示卡下面的「实况」。在「交作业」点保存，存进相册的就是实况照片，在照片 App 里按住就会动。实况照片没有声音，出片导航不用麦克风。</p>
+</section>
+
+<section class="card qa">
+<h2>换了手机，怎么恢复购买？</h2>
+<p>用同一个 Apple ID 登录 App Store，在付费页底部或「设置 › 恢复购买」点一下即可。永久解锁和有效的订阅都会恢复。</p>
+</section>
+
+<section class="card qa">
+<h2>没有弹出相机，看到的是示范照片？</h2>
+<p>可能是相机权限被关闭了。请在 iPhone 的「设置 › 出片导航」里打开「相机」。如果你在设置里打开了「用示例照片演示」，关掉它就会回到真实取景。</p>
+</section>
+
+<section class="card qa">
+<h2>「存下这个机位」没有地点名称？</h2>
+<p>存机位需要定位权限（「设置 › 出片导航 › 位置」选「使用 App 期间」）。如果当时没有网络，会先记下坐标，联网后打开「我的机位」会自动补上地名。</p>
+</section>
+
+<section class="card qa">
+<h2>照片会上传吗？</h2>
+<p>不会。取景分析、选片、后期、美颜和证件照都在手机上完成，照片只有在你保存、分享、打印，或连着「双机取景」时才会离开 App。双机取景是两台手机直接加密传输，不经过服务器。详见<a href="privacy.html">隐私政策</a>。</p>
+</section>
+
+<div class="card feature contact">
+<span class="ico" aria-hidden="true"><svg focusable="false"><use href="#i-mail"/></svg></span>
+<div>
+<strong>联系我们</strong>
+<p>没有找到答案？请发邮件到 <a href="mailto:support@atlaspaces.com">support@atlaspaces.com</a>，写上手机型号和 iOS 版本，我们会尽快回复。</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="en" class="part part-en" lang="en">
+
+<div class="bar" data-ui>
+<div class="brand"><svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg><div><b lang="zh-Hans">出片导航</b><span>ShotNav</span></div></div>
+<nav class="switch" aria-label="Language"><a href="#top" lang="zh-Hans">中文</a><a href="#en" lang="en" aria-current="true">English</a></nav>
+</div>
+
+<header class="hero">
+<span class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<h1>Help &amp; Support</h1>
+<p class="meta lead">ShotNav · Better photos of people, places and yourself, step by step</p>
+</header>
+
+<div class="cards">
+
+<section class="card qa">
+<h2>How do I start?</h2>
+<p>The app opens on the camera, in Portrait. Choose Her or Him at the top and a pose under the picture. The viewfinder shows how to do the pose and how high to hold the phone, and with the voice on it is read out. Tap the pose to fill the screen with it: turn the phone round to show it, or send it. Choose Free for no pose at all. ShotNav watches the picture and tells you to step back, get lower, straighten the phone or tap the face to brighten it. When the tip says now is the moment, press the shutter for a 12-shot burst. Then choose the best shots in Picks, edit them in one tap and send them over.</p>
+</section>
+
+<section class="card qa">
+<h2>How does Match a photo work?</h2>
+<p>When you see a photo you love, take a screenshot or save it. Switch to Match at the bottom of the camera, choose it from Photos, drag or pinch to frame the part you want and tap Match this one. ShotNav traces the person in it. Line the person in the viewfinder up with that outline: tips, spoken too, say when to step back, turn the camera or check the arms and legs. Once it fits, it takes 12 shots by itself. To press the shutter yourself, turn off Auto next to it. On your own, choose Just me and prop the phone up; it uses the front camera. In Edit, the Match style brings the light and tones close to that photo. In a very different place it gets closer, not identical.</p>
+</section>
+
+<section class="card qa">
+<h2>How does Two-phone view work?</h2>
+<p>You need two iPhones with ShotNav, both with Wi-Fi turned on. No network is needed. Open the menu at the top left of the camera and choose Two-phone view. The photographer chooses This phone shoots; the person in the photo chooses This phone watches and taps the picture shown on the other phone. Both phones show the same four digits: the photographer checks them and taps They match, connect. The other phone now shows the live view and has a shutter button that counts down 3 seconds and takes a burst. In Portrait, tap the picture where you want to stand: the photographer sees a marker there, and the tips follow it. Afterwards you see the best shots, and Save originals here puts them in your own photo library. If the connection drops, it comes back by itself. It's free for 10 minutes a day, and with Pro on either phone there is no limit on both.</p>
+</section>
+
+<section class="card qa">
+<h2>The two phones can't find each other</h2>
+<p>Check that Wi-Fi is on and move closer together. Then check that Local Network is on in Settings › ShotNav on both iPhones.</p>
+</section>
+
+<section class="card qa">
+<h2>What can the person being photographed do in Two-phone view?</h2>
+<p>See the live picture, press the shutter, and tap the picture to mark where to stand. They can also tap .5, 1 or 2 under the picture to change the other phone's zoom, or tap Get lower, Come closer and the like: the camera phone shows "She says: Get lower", and says it out loud when the voice is on. Both phones need the latest version.</p>
+</section>
+
+<section class="card qa">
+<h2>Can I shoot with the volume keys, a remote or a selfie stick?</h2>
+<p>Yes. While you're framing a shot, the volume keys are the shutter, and so is the Camera Control. Bluetooth remotes and selfie sticks that work with the iPhone's own Camera app should work here too. Selfies use the timer you chose; Just me in Match a photo counts down 3 seconds. Needs iOS 17.2 or later.</p>
+</section>
+
+<section class="card qa">
+<h2>How do I match a picture from another app?</h2>
+<p>Open the picture in Photos and tap Share. On a web page or in another app, touch and hold the picture and choose Share (if there's no Share, save it to Photos or take a screenshot first). Choose ShotNav (the first time, it may be under More), then tap Open in ShotNav. The picture opens in Match. It stays on your phone. If ShotNav doesn't open by itself, open it within a day and the picture is waiting.</p>
+</section>
+
+<section class="card qa">
+<h2>How does background blur work?</h2>
+<p>In Edit, set Background blur to Low, Mid or High. ShotNav first finds the person (a second or two), keeps them sharp and softens what's behind them; the ground at their feet stays sharper, as with a real wide-open lens. A photo with no one in it can't be blurred.</p>
+</section>
+
+<section class="card qa">
+<h2>How do I photograph someone in the dark?</h2>
+<p>In low light the app switches to night shots: fewer, slower and cleaner, so stay still for a few seconds after pressing the shutter. If the face is too dark, tap the bolt under the tip. Once gives you Light, a lamp that stays on, for someone a step or two away; twice gives you Flash, which reaches further. For a handheld selfie tap the bulb: the screen turns white around the picture and lights your face.</p>
+</section>
+
+<section class="card qa">
+<h2>How do selfies work?</h2>
+<p>Switch to Selfie at the bottom of the camera. Handheld uses the front camera and tells you how far to stretch your arm, how high to hold the phone and where the light is. Mirror uses the back camera to shoot your reflection. Propped is for a phone leaning on something: step back, and once all of you is in the frame it counts down and takes a burst by itself, with voice tips. Auto, the timer, front or back camera and mirrored saving are next to the shutter.</p>
+</section>
+
+<section class="card qa">
+<h2>How do I take an ID photo?</h2>
+<p>Switch to ID photo at the bottom of the camera. On your own, choose Selfie, hold up the phone and put your face in the outline: once you're straight it counts down, takes 5 shots and keeps one with your eyes open. If someone is helping, choose By a friend to use the back camera. You can also pick a photo that faces the camera from your album. Then choose the backdrop (white, blue, red, gray or the original), the retouching, the size (25 × 35, 22 × 32, 35 × 49 or 35 × 45 mm) and the paper. A sheet holds 8 photos; the two larger sizes need 4 × 6 in or A4 paper for that. Print with AirPrint, or save or share the sheet and take it to a print shop. Print it at actual size, not "fit to page".</p>
+</section>
+
+<section class="card qa">
+<h2>Can I use it for a passport or an official ID?</h2>
+<p>Passports, visas and IDs usually reject edited photos, and each has its own size and rules. For those, stand in front of a white wall, choose the Original backdrop, turn Retouch off and check the rules of the office first.</p>
+</section>
+
+<section class="card qa">
+<h2>How do I shoot scenery?</h2>
+<p>Switch to Scenery at the bottom of the camera and pick Nature, Buildings, Sunset or Night at the top. The row of small pictures is ways to frame the shot: choose one and line the view up with the dashed lines. The white line is the horizon, and it turns gold when the phone is level. Holding the phone sideways works too. Press the shutter and stay still for 6 shots from dark to bright; Picks recommends the best exposed ones. Edit can level the photo and stand leaning buildings upright.</p>
+</section>
+
+<section class="card qa">
+<h2>I'm on my own and want to be in the view</h2>
+<p>Switch to Selfie and choose Propped. Lean the phone on something and step back; once all of you is in the frame it counts down and takes a burst by itself.</p>
+</section>
+
+<section class="card qa">
+<h2>What does Pro add?</h2>
+<p>Free: portraits, selfies, scenery, AI picks and the first 4 poses in each category. You also get 3 photo matches (one counts only when you save or send it) and can save 3 edited photos from your other shoots, Two-phone view is free for 10 minutes a day, and one ID photo is free (it counts when you save, share or print it). Pro removes these limits and adds all 120 poses (shown for her and for him).</p>
+</section>
+
+<section class="card qa">
+<h2>How does the free trial work?</h2>
+<p>The yearly plan comes with a 1-week free trial, once per Apple ID. Cancel at least 24 hours before the trial ends and you won't be charged; otherwise it becomes a yearly subscription.</p>
+</section>
+
+<section class="card qa">
+<h2>How do I cancel?</h2>
+<p>In the app go to Settings › Manage Subscription, or on your iPhone go to Settings › Apple ID › Subscriptions › ShotNav and turn off auto-renew. You keep Pro until the end of the period you've paid for.</p>
+</section>
+
+<section class="card qa">
+<h2>I subscribe. Can I switch to Lifetime?</h2>
+<p>In Settings, tap Switch to Lifetime on the Pro card. Buying it doesn't stop your subscription, so cancel that in Settings › Manage Subscription to avoid being charged twice.</p>
+</section>
+
+<section class="card qa">
+<h2>It says the App Store couldn't charge my renewal</h2>
+<p>The App Store couldn't take the renewal from your payment method. Pro keeps working until the date shown; tap Update Payment Method to change the card or add funds, and the App Store tries again by itself. If it still hasn't been paid by then, you're back on the free version until it is.</p>
+</section>
+
+<section class="card qa">
+<h2>How do I use an offer code?</h2>
+<p>Go to Settings › Redeem Offer Code and enter it.</p>
+</section>
+
+<section class="card qa">
+<h2>How do I give every photo of a trip the same look?</h2>
+<p>In Portrait, Selfie or Scenery, tap the style button under the tip card and choose Film, Clear or Sunset. The viewfinder shows it straight away, and every set you take after that starts editing in it. Choosing another style while editing changes it for the next photos too.</p>
+</section>
+
+<section class="card qa">
+<h2>How does the aim dot work?</h2>
+<p>In Portrait, tap the guides button at the bottom right until it shows a crosshair, and a dot appears. Move the phone until the face in the picture is on the dot, and it shoots by itself. Tap the button again to turn it off.</p>
+</section>
+
+<section class="card qa">
+<h2>How do I take Live Photos?</h2>
+<p>In Portrait or Selfie, turn on Live under the tip card. When you save on the hand-over screen, the photos go into your library as Live Photos: touch and hold one in Photos to see it move. They have no sound, as ShotNav doesn't use the microphone.</p>
+</section>
+
+<section class="card qa">
+<h2>New phone: how do I restore my purchase?</h2>
+<p>Sign in to the App Store with the same Apple ID, then tap Restore Purchases at the bottom of the upgrade page or in Settings. Both the lifetime unlock and active subscriptions are restored.</p>
+</section>
+
+<section class="card qa">
+<h2>I see sample photos instead of the camera</h2>
+<p>Camera access is probably turned off. On your iPhone go to Settings › ShotNav and turn on Camera. If you turned on "Demo with sample photos" in the app's Settings, turn it off to use the camera again.</p>
+</section>
+
+<section class="card qa">
+<h2>A saved spot has no place name</h2>
+<p>Saving a spot needs location access (Settings › ShotNav › Location › While Using the App). Without a connection the spot keeps its coordinates, and the place name is filled in the next time you open My spots online.</p>
+</section>
+
+<section class="card qa">
+<h2>Are my photos uploaded?</h2>
+<p>No. Framing tips, picks, edits, retouching and ID photos all run on your phone, and photos leave the app only when you save, share or print them, or while Two-phone view is connected. Two-phone view is encrypted and goes straight from phone to phone, without a server. See the <a href="privacy.html#en">Privacy Policy</a>.</p>
+</section>
+
+<div class="card feature contact">
+<span class="ico" aria-hidden="true"><svg focusable="false"><use href="#i-mail"/></svg></span>
+<div>
+<strong>Contact us</strong>
+<p>Didn't find your answer? Email <a href="mailto:support@atlaspaces.com">support@atlaspaces.com</a> with your iPhone model and iOS version and we'll get back to you.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+</main>
+
+<footer class="foot" data-ui>
+<svg class="mark" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+<div><span lang="zh-Hans">出片导航</span> · <span lang="en">ShotNav</span></div>
+</footer>
+</div>
+</body>
+</html>
